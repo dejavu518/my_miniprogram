@@ -1,0 +1,54 @@
+<view class="userinfo-container">
+  <view class="header">
+    <text class="title">完善个人信息</text>
+    <text class="subtitle">这些信息将帮助我们为您提供更准确的健康建议</text>
+  </view>
+
+  <view class="form-container">
+    <view class="form-item">
+      <text class="label">昵称</text>
+      <input type="text" placeholder="请输入您的昵称" value="{{nickname}}" bindinput="onNicknameInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">性别</text>
+      <view class="gender-options">
+        <view class="gender-option {{gender === 'female' ? 'active' : ''}}" bindtap="selectGender" data-gender="female">
+          <text class="gender-icon">👧</text>
+          <text>女生</text>
+        </view>
+        <view class="gender-option {{gender === 'male' ? 'active' : ''}}" bindtap="selectGender" data-gender="male">
+          <text class="gender-icon">👦</text>
+          <text>男生</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">出生日期</text>
+      <picker mode="date" value="{{birthDate}}" start="1900-01-01" end="{{currentDate}}" bindchange="onBirthDateChange">
+        <view class="picker-content">
+          <text>{{birthDate || '请选择出生日期'}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">身高 (cm)</text>
+      <input type="digit" placeholder="请输入您的身高" value="{{height}}" bindinput="onHeightInput" />
+    </view>
+
+    <view class="form-item">
+      <text class="label">当前体重 (kg)</text>
+      <input type="digit" placeholder="请输入您的体重" value="{{weight}}" bindinput="onWeightInput" />
+    </view>
+  </view>
+
+  <view class="privacy-tip">
+    <text class="tip-icon">🔒</text>
+    <text>这些信息仅用于计算BMI指数，我们会妥善保管您的隐私</text>
+  </view>
+
+  <button class="submit-btn" bindtap="saveUserInfo" disabled="{{!isFormValid}}">开始使用</button>
+</view> 

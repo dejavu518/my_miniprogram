@@ -1,0 +1,25 @@
+{
+  "name": "fitcube",
+  "version": "1.0.0",
+  "description": "My形记 - A WeChat Mini Program for fitness tracking",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "fitness",
+    "tracking",
+    "wechat",
+    "miniprogram"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@antv/f2-wx": "^3.8.0",
+    "xlsx": "^0.18.5",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^3.9.1"
+  }
+} 

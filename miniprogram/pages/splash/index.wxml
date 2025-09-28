@@ -1,0 +1,16 @@
+<view class="splash-container">
+  <view class="splash-content">
+    <view class="logo-container">
+      <image class="logo-animation" src="/images/logo.png" mode="aspectFit"></image>
+      <view class="loading-dots">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+    </view>
+    <view class="slogan-container">
+      <text class="slogan">我的体重，我来守护</text>
+      <text class="sub-slogan">每一次记录，都是对自己的关爱</text>
+    </view>
+  </view>
+</view> 

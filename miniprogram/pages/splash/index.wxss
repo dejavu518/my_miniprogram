@@ -1,0 +1,120 @@
+.splash-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #fef6f8 0%, #fff8fa 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://mms-voice.oss-cn-shenzhen.aliyuncs.com/test/background-pattern.png') repeat;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60rpx;
+  position: relative;
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40rpx;
+}
+
+.logo-animation {
+  width: 200rpx;
+  height: 200rpx;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 8rpx 24rpx rgba(255, 142, 180, 0.25));
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20rpx);
+  }
+}
+
+.loading-dots {
+  display: flex;
+  gap: 10rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff8eb4, #f7a6c3);
+  animation: dot-animation 1.4s infinite ease-in-out;
+  box-shadow: 0 4rpx 12rpx rgba(255, 142, 180, 0.2);
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-animation {
+  0%, 100% {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.slogan-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+  animation: fade-in 1s ease-out;
+}
+
+.slogan {
+  font-size: 44rpx;
+  background: linear-gradient(45deg, #ff8eb4, #f7a6c3);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  font-family: "YouYuan", "PingFang SC", sans-serif;
+}
+
+.sub-slogan {
+  font-size: 28rpx;
+  color: #8e94b4;
+  font-family: "PingFang SC", sans-serif;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 

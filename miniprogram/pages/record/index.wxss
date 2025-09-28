@@ -1,0 +1,620 @@
+page {
+  font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+/* 定义可爱字体类 */
+.cute-text {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(45deg, #fef6f8 0%, #fff8fa 100%);
+  padding: 30rpx;
+  position: relative;
+  overflow: hidden;
+  font-family: "FZMiaoWu", "YouYuan", "PingFang SC", sans-serif;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://mms-voice.oss-cn-shenzhen.aliyuncs.com/test/cute-pattern.png') repeat;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 40rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(188, 186, 206, 0.15);
+  backdrop-filter: blur(10px);
+  position: relative;
+  border: 4rpx solid rgba(255, 142, 180, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar-container {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff8eb4, #f7a6c3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 142, 180, 0.2);
+  border: 4rpx solid #fff;
+  transform: rotate(-5deg);
+}
+
+.avatar-text {
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 600;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+  transform: rotate(5deg);
+}
+
+.user-details {
+  flex: 1;
+}
+
+.nickname {
+  font-size: 36rpx;
+  color: #484c6a;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  display: block;
+  letter-spacing: 1rpx;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+.user-stats {
+  font-size: 26rpx;
+  color: #8e94b4;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+.health-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(188, 186, 206, 0.1);
+}
+
+.stat-item {
+  text-align: center;
+  position: relative;
+}
+
+.stat-item::after {
+  content: '';
+  position: absolute;
+  right: -10rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rpx;
+  height: 40rpx;
+  background: rgba(188, 186, 206, 0.2);
+}
+
+.stat-item:last-child::after {
+  display: none;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #8e94b4;
+  margin-bottom: 8rpx;
+  display: block;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  color: #484c6a;
+  font-weight: 600;
+  display: block;
+  font-family: "DIN Alternate", "Arial", sans-serif;
+}
+
+.stat-tag {
+  font-size: 22rpx;
+  color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  margin-top: 8rpx;
+  display: inline-block;
+}
+
+/* 记录模块 */
+.record-section {
+  margin-bottom: 30rpx;
+}
+
+.record-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 30rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(188, 186, 206, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  border: 4rpx solid rgba(255, 142, 180, 0.1);
+}
+
+.record-card:active {
+  transform: scale(0.98) rotate(-1deg);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.icon {
+  font-size: 36rpx;
+}
+
+.record-title text:not(.icon) {
+  font-size: 32rpx;
+  color: #484c6a;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+.last-record {
+  font-size: 26rpx;
+  color: #8e94b4;
+}
+
+.record-hint {
+  font-size: 26rpx;
+  color: #8e94b4;
+}
+
+/* 趋势部分 */
+.trend-section {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 30rpx;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 32rpx rgba(188, 186, 206, 0.1);
+  backdrop-filter: blur(10px);
+  border: 4rpx solid rgba(255, 142, 180, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  color: #484c6a;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+.time-range {
+  display: flex;
+  align-items: center;
+  background: rgba(188, 186, 206, 0.1);
+  padding: 12rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #8e94b4;
+}
+
+.arrow {
+  font-size: 24rpx;
+  color: #8e94b4;
+  margin-left: 8rpx;
+}
+
+.trend-chart {
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+}
+
+.trend-stats {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 30rpx;
+  border-top: 2rpx dashed rgba(188, 186, 206, 0.2);
+}
+
+.no-data {
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.no-data-text {
+  font-size: 32rpx;
+  color: #8e94b4;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.no-data-hint {
+  font-size: 26rpx;
+  color: #b4b8c9;
+}
+
+/* 弹窗动画 */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(72, 76, 106, 0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(0px);
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.popup.show {
+  background: rgba(72, 76, 106, 0.6);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-content {
+  width: 85%;
+  max-width: 600rpx;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 40rpx;
+  padding: 40rpx 30rpx;
+  box-shadow: 0 16rpx 48rpx rgba(72, 76, 106, 0.2);
+  border: 4rpx solid rgba(255, 142, 180, 0.1);
+  transform: translateY(60rpx) scale(0.9);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.popup.show .popup-content {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.popup-header {
+  margin-bottom: 30rpx;
+  text-align: center;
+}
+
+.popup-header text {
+  font-size: 34rpx;
+  color: #484c6a;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+/* 输入框动画 */
+input {
+  width: 100%;
+  height: 88rpx;
+  background: rgba(188, 186, 206, 0.1);
+  border-radius: 16rpx;
+  padding: 0 30rpx;
+  font-size: 30rpx;
+  color: #484c6a;
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+  transform-origin: left center;
+}
+
+input:focus {
+  background: #fff;
+  border-color: #ff8eb4;
+  box-shadow: 0 0 0 3rpx rgba(255, 142, 180, 0.1);
+  transform: scale(1.02);
+}
+
+.quick-fill {
+  margin: 30rpx 0;
+}
+
+.quick-fill text:first-child {
+  font-size: 26rpx;
+  color: #8e94b4;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.quick-fill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+/* 快速填充项动画 */
+.quick-fill-items text {
+  padding: 12rpx 24rpx;
+  background: rgba(188, 186, 206, 0.1);
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  color: #484c6a;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.quick-fill-items text:active {
+  background: rgba(255, 142, 180, 0.1);
+  color: #ff8eb4;
+  transform: scale(0.95);
+}
+
+.measurement-list {
+  margin-bottom: 30rpx;
+}
+
+/* 测量项动画 */
+.measurement-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  transition: all 0.3s ease;
+}
+
+.measurement-item:hover {
+  transform: translateX(10rpx);
+}
+
+.measurement-item text {
+  width: 120rpx;
+  font-size: 28rpx;
+  color: #8e94b4;
+  transition: all 0.3s ease;
+}
+
+.measurement-item input:focus + text {
+  color: #ff8eb4;
+  transform: scale(1.05);
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  margin-top: 40rpx;
+}
+
+/* 按钮动画 */
+.popup-buttons button {
+  min-width: 180rpx;
+  height: 88rpx;
+  font-size: 28rpx;
+  padding: 0 40rpx;
+  border-radius: 44rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1rpx;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.btn-cancel {
+  background: rgba(188, 186, 206, 0.1);
+  color: #8e94b4;
+  border: 3rpx solid rgba(188, 186, 206, 0.2);
+}
+
+.btn-cancel:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.btn-confirm {
+  background: linear-gradient(45deg, #ff8eb4, #f7a6c3);
+  color: #fff;
+  box-shadow: 0 8rpx 24rpx rgba(255, 142, 180, 0.25);
+  border: 3rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-confirm:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 12rpx rgba(255, 142, 180, 0.2);
+}
+
+/* 性别选择样式 */
+.gender-select {
+  margin-bottom: 30rpx;
+}
+
+.gender-select .label {
+  font-size: 28rpx;
+  color: #FFB7C5;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.gender-options {
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.gender-option {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background: #FFF5F7;
+  border-radius: 16rpx;
+  border: 2rpx solid rgba(255, 192, 203, 0.2);
+  transition: all 0.3s ease;
+}
+
+.gender-option.active {
+  background: rgba(255, 192, 203, 0.1);
+  border-color: #FFB7C5;
+}
+
+.gender-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.gender-option text:not(.gender-icon) {
+  font-size: 26rpx;
+  color: #FFB7C5;
+}
+
+/* 趋势切换标签 */
+.trend-tabs {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 88rpx;
+  background: rgba(188, 186, 206, 0.1);
+  border-radius: 44rpx;
+  padding: 0 30rpx;
+  transition: all 0.3s ease;
+  border: 3rpx solid transparent;
+}
+
+.tab.active {
+  background: rgba(255, 142, 180, 0.1);
+  border-color: rgba(255, 142, 180, 0.2);
+  transform: scale(1.02);
+}
+
+.tab-icon {
+  font-size: 32rpx;
+}
+
+.tab text:not(.tab-icon) {
+  font-size: 28rpx;
+  color: #8e94b4;
+  letter-spacing: 1rpx;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+.tab.active text:not(.tab-icon) {
+  color: #ff8eb4;
+  font-weight: 500;
+}
+
+/* 测量图例 */
+.measurement-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background: rgba(188, 186, 206, 0.05);
+  border-radius: 20rpx;
+  border: 3rpx solid rgba(255, 142, 180, 0.1);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-color {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 6rpx;
+}
+
+.legend-item text {
+  font-size: 24rpx;
+  color: #8e94b4;
+  font-family: "FZMiaoWu", "YouYuan", sans-serif;
+}
+
+/* 围度统计 */
+.measurement-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  padding: 20rpx;
+}
+
+.measurement-stat {
+  background: rgba(188, 186, 206, 0.05);
+  border-radius: 16rpx;
+  padding: 20rpx;
+  text-align: left;
+}
+
+.measurement-stat .label {
+  font-size: 24rpx;
+  color: #8e94b4;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.measurement-stat .value {
+  font-size: 32rpx;
+  color: #484c6a;
+  font-weight: 600;
+  font-family: "DIN", sans-serif;
+  margin-bottom: 4rpx;
+  display: block;
+}
+
+.measurement-stat .change {
+  font-size: 22rpx;
+  font-family: "DIN", sans-serif;
+}
+
+.change.increase {
+  color: #ff8eb4;
+}
+
+.change.decrease {
+  color: #7acbcb;
+} 

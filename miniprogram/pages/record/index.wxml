@@ -1,0 +1,182 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info">
+      <view class="avatar-container">
+        <text class="avatar-text">{{nickname[0] || '未'}}</text>
+      </view>
+      <view class="user-details">
+        <text class="nickname">{{nickname || '未设置昵称'}}</text>
+        <text class="user-stats">{{age}}岁 · {{gender === 'female' ? '女生' : '男生'}}</text>
+      </view>
+    </view>
+    <view class="health-stats">
+      <view class="stat-item">
+        <text class="stat-label">当前体重</text>
+        <text class="stat-value">{{weight}}kg</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">BMI指数</text>
+        <text class="stat-value">{{bmi}}</text>
+        <text class="stat-tag" style="background: {{bmiCategory.color}}">{{bmiCategory.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录模块 -->
+  <view class="record-section">
+    <!-- 体重记录 -->
+    <view class="record-card" bindtap="showWeightInput">
+      <view class="record-header">
+        <view class="record-title">
+          <text class="icon">⚖️</text>
+          <text>记录体重</text>
+        </view>
+        <text class="last-record" wx:if="{{lastWeight}}">上次记录：{{lastWeight}}kg</text>
+      </view>
+      <view class="record-hint">点击记录今日体重</view>
+    </view>
+
+    <!-- 围度记录 -->
+    <view class="record-card" bindtap="showMeasurementInput">
+      <view class="record-header">
+        <view class="record-title">
+          <text class="icon">📏</text>
+          <text>围度记录</text>
+        </view>
+        <text class="last-record" wx:if="{{lastMeasureDate}}">上次记录：{{lastMeasureDate}}</text>
+      </view>
+      <view class="record-hint">记录身体围度变化</view>
+    </view>
+  </view>
+
+  <!-- 数据趋势 -->
+  <view class="trend-section" wx:if="{{!showWeightPopup && !showMeasurementPopup}}">
+    <view class="section-header">
+      <text class="section-title">数据趋势</text>
+      <picker mode="selector" range="{{timeRanges}}" value="{{timeRangeIndex}}" bindchange="onTimeRangeChange">
+        <view class="time-range">
+          <text>{{timeRanges[timeRangeIndex]}}</text>
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 趋势切换标签 -->
+    <view class="trend-tabs">
+      <view class="tab {{currentTrend === 'weight' ? 'active' : ''}}" bindtap="switchTrend" data-trend="weight">
+        <text class="tab-icon">⚖️</text>
+        <text>体重趋势</text>
+      </view>
+      <view class="tab {{currentTrend === 'measurement' ? 'active' : ''}}" bindtap="switchTrend" data-trend="measurement">
+        <text class="tab-icon">📏</text>
+        <text>围度趋势</text>
+      </view>
+    </view>
+    
+    <!-- 体重趋势 -->
+    <view class="trend-card" wx:if="{{currentTrend === 'weight'}}">
+      <block wx:if="{{hasWeightData}}">
+        <canvas canvas-id="weightChart" class="trend-chart"></canvas>
+        <view class="trend-stats">
+          <view class="stat-item">
+            <text class="label">平均体重</text>
+            <text class="value">{{weightStats.avgWeight}}kg</text>
+          </view>
+          <view class="stat-item">
+            <text class="label">最高体重</text>
+            <text class="value">{{weightStats.maxWeight}}kg</text>
+          </view>
+          <view class="stat-item">
+            <text class="label">最低体重</text>
+            <text class="value">{{weightStats.minWeight}}kg</text>
+          </view>
+        </view>
+      </block>
+      <view class="no-data" wx:else>
+        <text class="no-data-text">暂无体重记录</text>
+        <text class="no-data-hint">开始记录，查看您的体重变化</text>
+      </view>
+    </view>
+
+    <!-- 围度趋势 -->
+    <view class="trend-card" wx:if="{{currentTrend === 'measurement'}}">
+      <block wx:if="{{hasMeasurementData}}">
+        <view class="measurement-legend">
+          <view class="legend-item" wx:for="{{measurementTypes}}" wx:key="type">
+            <view class="legend-color" style="background: {{item.color}}"></view>
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+        <canvas canvas-id="measurementChart" class="trend-chart"></canvas>
+        <view class="trend-stats measurement-stats">
+          <view class="measurement-stat" wx:for="{{measurementStats}}" wx:key="type">
+            <text class="label">{{item.label}}</text>
+            <text class="value">{{item.current}}cm</text>
+            <text class="change {{item.change >= 0 ? 'increase' : 'decrease'}}">
+              {{item.change > 0 ? '+' : ''}}{{item.change}}cm
+            </text>
+          </view>
+        </view>
+      </block>
+      <view class="no-data" wx:else>
+        <text class="no-data-text">暂无围度记录</text>
+        <text class="no-data-hint">开始记录，追踪您的身材变化</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 体重记录弹窗 -->
+  <view class="popup {{showWeightPopup ? 'show' : ''}}" wx:if="{{showWeightPopup}}">
+    <view class="popup-content">
+      <view class="popup-header">
+        <text>记录体重</text>
+      </view>
+      <input type="digit" value="{{inputWeight}}" placeholder="请输入体重 (kg)" bindinput="onWeightInput" />
+      <view class="quick-fill">
+        <text>最近记录：</text>
+        <view class="quick-fill-items">
+          <text wx:for="{{recentWeights}}" wx:key="index" bindtap="fillWeight" data-value="{{item}}">
+            {{item}}kg
+          </text>
+        </view>
+      </view>
+      <view class="popup-buttons">
+        <button class="btn-cancel" bindtap="hideWeightPopup">取消</button>
+        <button class="btn-confirm" bindtap="saveWeight">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 围度记录弹窗 -->
+  <view class="popup {{showMeasurementPopup ? 'show' : ''}}" wx:if="{{showMeasurementPopup}}">
+    <view class="popup-content">
+      <view class="popup-header">
+        <text>围度记录</text>
+      </view>
+      <view class="measurement-list">
+        <view class="measurement-item">
+          <text>腰围</text>
+          <input type="digit" value="{{waist}}" placeholder="请输入腰围 (cm)" bindinput="onWaistInput" />
+        </view>
+        <view class="measurement-item">
+          <text>臀围</text>
+          <input type="digit" value="{{hip}}" placeholder="请输入臀围 (cm)" bindinput="onHipInput" />
+        </view>
+        <view class="measurement-item">
+          <text>大腿围</text>
+          <input type="digit" value="{{thigh}}" placeholder="请输入大腿围 (cm)" bindinput="onThighInput" />
+        </view>
+        <view class="measurement-item">
+          <text>小腿围</text>
+          <input type="digit" value="{{calf}}" placeholder="请输入小腿围 (cm)" bindinput="onCalfInput" />
+        </view>
+      </view>
+      <view class="popup-buttons">
+        <button class="btn-cancel" bindtap="hideMeasurementPopup">取消</button>
+        <button class="btn-confirm" bindtap="saveMeasurements">保存</button>
+      </view>
+    </view>
+  </view>
+</view> 
